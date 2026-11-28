@@ -15,6 +15,8 @@
       --primary-glow: rgba(56, 189, 248, 0.25);
       --accent-blue: #2563eb;
       --accent-indigo: #6366f1;
+      --accent-purple: #a855f7;
+      --accent-emerald: #10b981;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-subtle: #64748b;
@@ -91,7 +93,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.75rem;
+      gap: 1.5rem;
       list-style: none;
     }
 
@@ -267,7 +269,7 @@
       fill: currentColor;
     }
 
-    /* Hero Tech Visual (replacing person photo with an aesthetic code terminal / tech card) */
+    /* Hero Tech Visual */
     .hero-visual {
       display: flex;
       justify-content: center;
@@ -373,7 +375,7 @@
       100% { transform: translateY(-8px); }
     }
 
-    /* Highlight Bar (Stats / Quick Highlights) */
+    /* Highlights Bar */
     .highlights-bar {
       margin: 2rem 0 4rem;
       background: var(--bg-card);
@@ -423,7 +425,14 @@
       letter-spacing: -0.02em;
     }
 
-    /* 1. About Me (2-Column Layout like the template image) */
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin: 0.5rem auto 0;
+    }
+
+    /* 1. About Me */
     .about-section {
       padding: 3rem 0;
     }
@@ -508,7 +517,512 @@
       font-weight: 500;
     }
 
-    /* 2. Skills & Professional Software */
+    /* ========================================================
+       2. NEW: CORE FOCUS AREAS (Interactive Showcase & Chatbot)
+       ======================================================== */
+    .focus-section {
+      padding: 3.5rem 0;
+    }
+
+    /* Focus Area Grid */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .focus-card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .focus-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Focus Card Visual Banner */
+    .focus-banner {
+      height: 180px;
+      background: linear-gradient(135deg, #0e1e3b, #131b2e);
+      border-bottom: 1px solid var(--card-border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .focus-banner-visual {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .focus-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .focus-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .focus-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.6rem;
+    }
+
+    .focus-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    /* Interactive element inside card */
+    .focus-widget {
+      background: rgba(10, 16, 30, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    /* 1. Sorting Demo Widget */
+    .sort-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      height: 55px;
+      margin-bottom: 0.6rem;
+    }
+
+    .sort-bar {
+      width: 14px;
+      background: linear-gradient(to top, #2563eb, #38bdf8);
+      border-radius: 3px 3px 0 0;
+      transition: height 0.3s ease, background-color 0.2s ease;
+    }
+
+    .sort-btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .mini-btn {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--primary);
+    }
+
+    /* 2. Neural Net Visualizer Widget */
+    .nn-canvas {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 55px;
+      margin-bottom: 0.6rem;
+    }
+
+    .nn-node-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nn-node {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    .nn-node.pulse {
+      background: #a855f7;
+      box-shadow: 0 0 12px #a855f7;
+      transform: scale(1.3);
+    }
+
+    /* 3. Simulated Video Player Box */
+    .video-sim-box {
+      background: #090e1a;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1rem;
+    }
+
+    .video-screen {
+      height: 90px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--primary);
+    }
+
+    .play-pulse {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .play-pulse:hover {
+      transform: scale(1.1);
+      background: var(--primary);
+      color: #070b14;
+    }
+
+    .video-scrub-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-scrub-progress {
+      height: 100%;
+      width: 45%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .video-controls-info {
+      padding: 0.4rem 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    /* Chatbot Simulator Section */
+    .chatbot-wrap {
+      margin-top: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .chatbot-header {
+      background: rgba(22, 34, 60, 0.85);
+      border-bottom: 1px solid var(--card-border);
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chatbot-agent-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .agent-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .agent-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .chatbot-body {
+      padding: 1.25rem;
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .chat-bubble {
+      max-width: 80%;
+      padding: 0.75rem 1.1rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .bubble-bot {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+
+    .bubble-user {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+
+    .chatbot-suggestions {
+      padding: 0.5rem 1.25rem 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .sugg-chip {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--primary);
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sugg-chip:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .chatbot-input-row {
+      display: flex;
+      border-top: 1px solid var(--card-border);
+      background: rgba(13, 21, 39, 0.9);
+      padding: 0.6rem 1rem;
+      gap: 0.6rem;
+    }
+
+    .chat-input {
+      flex-grow: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .chat-send-btn {
+      background: var(--accent-blue);
+      border: none;
+      color: #ffffff;
+      padding: 0.45rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .chat-send-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* ========================================================
+       3. NEW: CURRENTLY LEARNING SECTION
+       ======================================================== */
+    .learning-section {
+      padding: 3rem 0;
+    }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .learning-card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .learning-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .learning-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .learning-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-ai {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #c084fc;
+    }
+
+    .icon-python {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+
+    .icon-frameworks {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+
+    .learning-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .learning-header span {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .learning-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      list-style: none;
+    }
+
+    .learning-item {
+      background: rgba(22, 34, 60, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .learning-item:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(22, 34, 60, 0.9);
+    }
+
+    .item-tech-name {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .item-tech-name svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .learning-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .badge-active {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge-exploring {
+      background: rgba(168, 85, 247, 0.15);
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .badge-deepdive {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    /* 4. Skills & Professional Software */
     .skills-section {
       padding: 3rem 0;
     }
@@ -578,7 +1092,7 @@
       color: #ffffff;
     }
 
-    /* 3. Project Experience (Image Card Style) */
+    /* 5. Project Experience */
     .projects-section {
       padding: 3rem 0;
     }
@@ -605,7 +1119,6 @@
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
     }
 
-    /* Visual preview header on top of each card */
     .project-banner {
       height: 160px;
       position: relative;
@@ -706,7 +1219,7 @@
       color: #94a3b8;
     }
 
-    /* 4. Achievements */
+    /* 6. Achievements */
     .achieve-section {
       padding: 3rem 0;
     }
@@ -810,7 +1323,7 @@
     }
 
     /* Responsive adjustments */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .hero {
         grid-template-columns: 1fr;
         padding-top: 2rem;
@@ -821,6 +1334,10 @@
       }
 
       .about-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .focus-grid, .learning-grid {
         grid-template-columns: 1fr;
       }
 
@@ -856,8 +1373,9 @@
       <a href="#" class="nav-logo">Lau <span>Yan Heng</span></a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#focus">Focus Areas</a></li>
+        <li><a href="#learning">Learning</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#software">Software</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#achievements">Achievements</a></li>
       </ul>
@@ -917,7 +1435,7 @@
         </div>
       </div>
 
-      <!-- Right Visual (Replacing picture with dynamic developer tech terminal window) -->
+      <!-- Right Visual -->
       <div class="hero-visual">
         <div class="tech-frame">
           <div class="tech-header-bar">
@@ -940,11 +1458,10 @@
             <span class="code-line">&nbsp;&nbsp;status: <span class="c-yellow">'Active & Ready to Build'</span></span>
             <span class="code-line">};</span>
             <span class="code-line c-comment" style="margin-top: 0.5rem;">// Primary Target Stack</span>
-            <span class="code-line"><span class="c-blue">developer</span>.deploySystem(<span class="c-green">'C++'</span>, <span class="c-green">'Python'</span>, <span class="c-green">'Web'</span>);</span>
+            <span class="code-line"><span class="c-blue">developer</span>.deploySystem(<span class="c-green">'C++'</span>, <span class="c-green">'Python'</span>, <span class="c-green">'AI/Web'</span>);</span>
           </div>
         </div>
 
-        <!-- Floating Badges -->
         <div class="floating-badge badge-top">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
           Algorithms & AI
@@ -1055,10 +1572,367 @@
       </div>
     </section>
 
-    <!-- 2. Skills & Software -->
+    <!-- ========================================================
+         2. CORE FOCUS AREAS (Interactive Visuals & Chatbot)
+         ======================================================== -->
+    <section id="focus" class="focus-section reveal">
+      <div class="section-title-wrap">
+        <span class="section-tag">02. Specialization</span>
+        <h2 class="section-heading">Core Focus Areas</h2>
+        <p class="section-desc">Interactive exploration of my engineering passions: algorithmic problem solving, artificial intelligence, and scalable software systems.</p>
+      </div>
+
+      <div class="focus-grid">
+        <!-- 1. Algorithms & Problem Solving -->
+        <div class="focus-card">
+          <div class="focus-banner">
+            <div class="focus-banner-visual">
+              <!-- Binary Search Tree & Graph SVG Art -->
+              <svg viewBox="0 0 260 120" style="width: 100%; height: 100%;">
+                <line x1="130" y1="20" x2="70" y2="60" stroke="#38bdf8" stroke-width="2" opacity="0.6"/>
+                <line x1="130" y1="20" x2="190" y2="60" stroke="#38bdf8" stroke-width="2" opacity="0.6"/>
+                <line x1="70" y1="60" x2="40" y2="95" stroke="#38bdf8" stroke-width="2" opacity="0.4"/>
+                <line x1="70" y1="60" x2="100" y2="95" stroke="#38bdf8" stroke-width="2" opacity="0.4"/>
+                <line x1="190" y1="60" x2="160" y2="95" stroke="#38bdf8" stroke-width="2" opacity="0.4"/>
+                <line x1="190" y1="60" x2="220" y2="95" stroke="#38bdf8" stroke-width="2" opacity="0.4"/>
+                <circle cx="130" cy="20" r="14" fill="#0b1329" stroke="#38bdf8" stroke-width="2"/>
+                <text x="130" y="24" fill="#ffffff" font-size="10" font-family="monospace" text-anchor="middle">Root</text>
+                <circle cx="70" cy="60" r="12" fill="#0b1329" stroke="#60a5fa" stroke-width="2"/>
+                <text x="70" y="64" fill="#ffffff" font-size="9" font-family="monospace" text-anchor="middle">L</text>
+                <circle cx="190" cy="60" r="12" fill="#0b1329" stroke="#60a5fa" stroke-width="2"/>
+                <text x="190" y="64" fill="#ffffff" font-size="9" font-family="monospace" text-anchor="middle">R</text>
+                <circle cx="40" cy="95" r="9" fill="#0b1329" stroke="#94a3b8" stroke-width="1.5"/>
+                <circle cx="100" cy="95" r="9" fill="#0b1329" stroke="#94a3b8" stroke-width="1.5"/>
+                <circle cx="160" cy="95" r="9" fill="#0b1329" stroke="#94a3b8" stroke-width="1.5"/>
+                <circle cx="220" cy="95" r="9" fill="#0b1329" stroke="#94a3b8" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="focus-content">
+            <span class="focus-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Core Domain
+            </span>
+            <h3 class="focus-title">Algorithms & Complexity</h3>
+            <p class="focus-desc">
+              Focusing on computational complexity, graph theory, dynamic programming, and data structure design. Writing optimal algorithms in C++ and Python.
+            </p>
+            <!-- Interactive Sort Widget -->
+            <div class="focus-widget">
+              <div class="sort-bars" id="sortVisualizer">
+                <div class="sort-bar" style="height: 48px;"></div>
+                <div class="sort-bar" style="height: 24px;"></div>
+                <div class="sort-bar" style="height: 52px;"></div>
+                <div class="sort-bar" style="height: 18px;"></div>
+                <div class="sort-bar" style="height: 38px;"></div>
+                <div class="sort-bar" style="height: 30px;"></div>
+                <div class="sort-bar" style="height: 42px;"></div>
+              </div>
+              <div class="sort-btn-row">
+                <button class="mini-btn" id="btnSort">Sort Step</button>
+                <button class="mini-btn" id="btnShuffle">Shuffle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Artificial Intelligence & ML -->
+        <div class="focus-card">
+          <div class="focus-banner">
+            <div class="focus-banner-visual">
+              <!-- Neural Net Synapse SVG Art -->
+              <svg viewBox="0 0 260 120" style="width: 100%; height: 100%;">
+                <g stroke="rgba(168, 85, 247, 0.4)" stroke-width="1.5">
+                  <line x1="40" y1="30" x2="130" y2="25"/>
+                  <line x1="40" y1="30" x2="130" y2="60"/>
+                  <line x1="40" y1="30" x2="130" y2="95"/>
+                  <line x1="40" y1="90" x2="130" y2="25"/>
+                  <line x1="40" y1="90" x2="130" y2="60"/>
+                  <line x1="40" y1="90" x2="130" y2="95"/>
+                  <line x1="130" y1="25" x2="220" y2="60"/>
+                  <line x1="130" y1="60" x2="220" y2="60"/>
+                  <line x1="130" y1="95" x2="220" y2="60"/>
+                </g>
+                <circle cx="40" cy="30" r="10" fill="#0b1329" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="40" cy="90" r="10" fill="#0b1329" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="130" cy="25" r="10" fill="#0b1329" stroke="#a855f7" stroke-width="2"/>
+                <circle cx="130" cy="60" r="10" fill="#0b1329" stroke="#a855f7" stroke-width="2"/>
+                <circle cx="130" cy="95" r="10" fill="#0b1329" stroke="#a855f7" stroke-width="2"/>
+                <circle cx="220" cy="60" r="12" fill="#0b1329" stroke="#10b981" stroke-width="2.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="focus-content">
+            <span class="focus-badge" style="color: #c084fc;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+              Intelligent Systems
+            </span>
+            <h3 class="focus-title">Artificial Intelligence</h3>
+            <p class="focus-desc">
+              Investigating neural network principles, machine learning models, heuristics, and incorporating AI-assisted capabilities into automated workflows.
+            </p>
+            <!-- Interactive Neural Net Pulse Widget -->
+            <div class="focus-widget">
+              <div class="nn-canvas" id="nnCanvas">
+                <div class="nn-node-col">
+                  <div class="nn-node"></div>
+                  <div class="nn-node"></div>
+                </div>
+                <div class="nn-node-col">
+                  <div class="nn-node"></div>
+                  <div class="nn-node"></div>
+                  <div class="nn-node"></div>
+                </div>
+                <div class="nn-node-col">
+                  <div class="nn-node" style="width: 14px; height: 14px; background: #10b981;"></div>
+                </div>
+              </div>
+              <div class="sort-btn-row">
+                <button class="mini-btn" id="btnPulseNN" style="width: 100%;">Pulse Synaptic Network</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Software Development & Architecture -->
+        <div class="focus-card">
+          <div class="focus-banner">
+            <div class="focus-banner-visual">
+              <!-- System Architecture Layers SVG -->
+              <svg viewBox="0 0 260 120" style="width: 100%; height: 100%;">
+                <rect x="25" y="15" width="210" height="24" rx="5" fill="#0f1f3d" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="130" y="31" fill="#38bdf8" font-size="10" font-family="monospace" text-anchor="middle">Client Presentation Layer (UI/CLI)</text>
+                <line x1="130" y1="39" x2="130" y2="49" stroke="#64748b" stroke-width="2" stroke-dasharray="3 3"/>
+                <rect x="25" y="49" width="210" height="24" rx="5" fill="#13274f" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="130" y="65" fill="#60a5fa" font-size="10" font-family="monospace" text-anchor="middle">Business Logic &amp; API Layer</text>
+                <line x1="130" y1="73" x2="130" y2="83" stroke="#64748b" stroke-width="2" stroke-dasharray="3 3"/>
+                <rect x="25" y="83" width="210" height="24" rx="5" fill="#182d5a" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="130" y="99" fill="#818cf8" font-size="10" font-family="monospace" text-anchor="middle">Data Layer (MySQL / Persistent Storage)</text>
+              </svg>
+            </div>
+          </div>
+          <div class="focus-content">
+            <span class="focus-badge" style="color: #34d399;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Engineering
+            </span>
+            <h3 class="focus-title">Software Development</h3>
+            <p class="focus-desc">
+              Designing scalable end-to-end applications, structured OOP architectures, command interface utilities, and clean RESTful web systems.
+            </p>
+            <!-- Simulated Video / System Demo Player Box -->
+            <div class="video-sim-box">
+              <div class="video-screen">
+                <div class="play-pulse" id="btnPlayDemo" title="Click to test simulated demo">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <span id="demoStatusText" style="font-size: 0.72rem; margin-top: 4px; color: #94a3b8;">System Architecture Demo</span>
+              </div>
+              <div class="video-scrub-bar">
+                <div class="video-scrub-progress" id="demoProgressBar"></div>
+              </div>
+              <div class="video-controls-info">
+                <span>Architecture Simulator</span>
+                <span id="demoTime">00:14 / 00:30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulated AI Chatbot Interaction Widget -->
+      <div class="chatbot-wrap">
+        <div class="chatbot-header">
+          <div class="chatbot-agent-info">
+            <div class="agent-avatar">AI</div>
+            <div>
+              <h4 style="font-size: 0.95rem; color: #ffffff;">Portfolio AI Assistant <span style="font-size: 0.8rem; color: #94a3b8;">(Simulated)</span></h4>
+              <p style="font-size: 0.78rem; color: #94a3b8;"><span class="agent-status-dot"></span>Online &bull; Ask me about Yan Heng's focus, skills, or projects</p>
+            </div>
+          </div>
+          <span style="font-size: 0.78rem; color: var(--primary); font-family: monospace;">Interactive Demo</span>
+        </div>
+
+        <div class="chatbot-body" id="chatBody">
+          <div class="chat-bubble bubble-bot">
+            Hello! I am Yan Heng's interactive portfolio assistant. How can I help you explore his focus areas, academic background, or technical projects?
+          </div>
+        </div>
+
+        <!-- Quick Question Suggestion Chips -->
+        <div class="chatbot-suggestions">
+          <span class="sugg-chip" data-msg="What are your core focus areas?">Core Focus Areas</span>
+          <span class="sugg-chip" data-msg="Tell me about your UTAR degree.">UTAR Degree</span>
+          <span class="sugg-chip" data-msg="What projects have you built?">Projects Built</span>
+          <span class="sugg-chip" data-msg="What are you currently learning?">Currently Learning</span>
+        </div>
+
+        <div class="chatbot-input-row">
+          <input type="text" id="chatInput" class="chat-input" placeholder="Type a question (e.g. 'skills', 'focus', 'projects')..." />
+          <button id="chatSend" class="chat-send-btn">Ask</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         3. CURRENTLY LEARNING SECTION
+         ======================================================== -->
+    <section id="learning" class="learning-section reveal">
+      <div class="section-title-wrap">
+        <span class="section-tag">03. Roadmap</span>
+        <h2 class="section-heading">Currently Learning</h2>
+        <p class="section-desc">Actively expanding my knowledge across AI tools, Python data intelligence libraries, and modern enterprise frameworks.</p>
+      </div>
+
+      <div class="learning-grid">
+        <!-- Card 1: AI-Assisted Technologies -->
+        <div class="learning-card">
+          <div class="learning-header">
+            <div class="learning-icon-box icon-ai">
+              <!-- AI Sparkle SVG -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            </div>
+            <div>
+              <span>Intelligence Stack</span>
+              <h3>AI-Assisted Tech</h3>
+            </div>
+          </div>
+          <ul class="learning-items-list">
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+                AI Pair Programming &amp; Copilot
+              </span>
+              <span class="learning-badge badge-active">Hands-on</span>
+            </li>
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+                Prompt Engineering &amp; LLMs
+              </span>
+              <span class="learning-badge badge-active">Active</span>
+            </li>
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+                Autonomous Agents &amp; Workflows
+              </span>
+              <span class="learning-badge badge-exploring">Exploring</span>
+            </li>
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+                AI API Integration in Apps
+              </span>
+              <span class="learning-badge badge-deepdive">Deep Dive</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 2: Python AI & Data Modules -->
+        <div class="learning-card">
+          <div class="learning-header">
+            <div class="learning-icon-box icon-python">
+              <!-- Python Module Data SVG -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <div>
+              <span>Data Intelligence</span>
+              <h3>Python AI Modules</h3>
+            </div>
+          </div>
+          <ul class="learning-items-list">
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="#38bdf8"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                Pandas (Data Manipulation)
+              </span>
+              <span class="learning-badge badge-active">Active</span>
+            </li>
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="#60a5fa"><polygon points="12 2 2 22 22 22"/></svg>
+                NumPy (Numerical Computing)
+              </span>
+              <span class="learning-badge badge-active">Active</span>
+            </li>
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="#a855f7"><circle cx="12" cy="12" r="10"/></svg>
+                Scikit-Learn (ML Algorithms)
+              </span>
+              <span class="learning-badge badge-deepdive">Deep Dive</span>
+            </li>
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="#f59e0b"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                PyTorch &amp; Deep Learning
+              </span>
+              <span class="learning-badge badge-exploring">Exploring</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Modern Frameworks & Ecosystems -->
+        <div class="learning-card">
+          <div class="learning-header">
+            <div class="learning-icon-box icon-frameworks">
+              <!-- Layers / Framework SVG -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+            </div>
+            <div>
+              <span>Enterprise &amp; Web</span>
+              <h3>Frameworks Stack</h3>
+            </div>
+          </div>
+          <ul class="learning-items-list">
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="#34d399"><circle cx="12" cy="12" r="10"/></svg>
+                Java Spring Boot
+              </span>
+              <span class="learning-badge badge-deepdive">Backend</span>
+            </li>
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="#f43f5e"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+                PHP Laravel
+              </span>
+              <span class="learning-badge badge-active">Full Stack</span>
+            </li>
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="#38bdf8"><circle cx="12" cy="12" r="4"/><path d="M12 2a10 10 0 0 0-10 10c0 5.5 4.5 10 10 10s10-4.5 10-10"/></svg>
+                React Native (Mobile Apps)
+              </span>
+              <span class="learning-badge badge-exploring">Mobile</span>
+            </li>
+            <li class="learning-item">
+              <span class="item-tech-name">
+                <svg viewBox="0 0 24 24" fill="#818cf8"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                React.js &amp; RESTful APIs
+              </span>
+              <span class="learning-badge badge-active">Web</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Skills & Software -->
     <section id="skills" class="skills-section reveal">
       <div class="section-title-wrap">
-        <span class="section-tag">02. Stack</span>
+        <span class="section-tag">04. Stack</span>
         <h2 class="section-heading">Skills & Software</h2>
       </div>
 
@@ -1227,10 +2101,10 @@
       </div>
     </section>
 
-    <!-- 3. Project Experience -->
+    <!-- 5. Project Experience -->
     <section id="projects" class="projects-section reveal">
       <div class="section-title-wrap">
-        <span class="section-tag">03. Portfolio</span>
+        <span class="section-tag">05. Portfolio</span>
         <h2 class="section-heading">Project Experience</h2>
       </div>
 
@@ -1326,10 +2200,10 @@
       </div>
     </section>
 
-    <!-- 4. Achievements -->
+    <!-- 6. Achievements -->
     <section id="achievements" class="achieve-section reveal">
       <div class="section-title-wrap">
-        <span class="section-tag">04. Milestones</span>
+        <span class="section-tag">06. Milestones</span>
         <h2 class="section-heading">Key Achievements</h2>
       </div>
 
@@ -1387,25 +2261,156 @@
     </div>
   </footer>
 
-  <!-- Scroll Down Effects JavaScript -->
+  <!-- Interactive Scripts (Sorting, Neural Net, Video Sim, AI Chatbot, and Scroll Reveal) -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // 1. Scroll reveal
       const reveals = document.querySelectorAll(".reveal");
-
       const revealOnScroll = () => {
         const windowHeight = window.innerHeight;
         reveals.forEach((el) => {
           const elementTop = el.getBoundingClientRect().top;
-          const elementVisible = 80;
-          if (elementTop < windowHeight - elementVisible) {
+          if (elementTop < windowHeight - 80) {
             el.classList.add("active");
           }
         });
       };
-
-      // Trigger initially and on scroll
       window.addEventListener("scroll", revealOnScroll, { passive: true });
       revealOnScroll();
+
+      // 2. Interactive Sort Visualizer
+      const sortContainer = document.getElementById("sortVisualizer");
+      const btnShuffle = document.getElementById("btnShuffle");
+      const btnSort = document.getElementById("btnSort");
+      let heights = [48, 24, 52, 18, 38, 30, 42];
+
+      const renderBars = () => {
+        sortContainer.innerHTML = "";
+        heights.forEach(h => {
+          const bar = document.createElement("div");
+          bar.className = "sort-bar";
+          bar.style.height = `${h}px`;
+          sortContainer.appendChild(bar);
+        });
+      };
+
+      btnShuffle.addEventListener("click", () => {
+        heights = heights.sort(() => Math.random() - 0.5);
+        renderBars();
+      });
+
+      btnSort.addEventListener("click", () => {
+        heights.sort((a, b) => a - b);
+        renderBars();
+        const bars = sortContainer.querySelectorAll(".sort-bar");
+        bars.forEach(b => {
+          b.style.background = "#10b981";
+          setTimeout(() => {
+            b.style.background = "linear-gradient(to top, #2563eb, #38bdf8)";
+          }, 600);
+        });
+      });
+
+      // 3. Neural Net Pulse Widget
+      const btnPulseNN = document.getElementById("btnPulseNN");
+      const nnNodes = document.querySelectorAll(".nn-node");
+      btnPulseNN.addEventListener("click", () => {
+        nnNodes.forEach((node, idx) => {
+          setTimeout(() => {
+            node.classList.add("pulse");
+            setTimeout(() => node.classList.remove("pulse"), 450);
+          }, idx * 100);
+        });
+      });
+
+      // 4. Simulated Video Player Demo
+      const btnPlayDemo = document.getElementById("btnPlayDemo");
+      const progressBar = document.getElementById("demoProgressBar");
+      const demoStatus = document.getElementById("demoStatusText");
+      const demoTime = document.getElementById("demoTime");
+      let isPlaying = false;
+      let progress = 45;
+
+      btnPlayDemo.addEventListener("click", () => {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          demoStatus.textContent = "Simulating: Client -> API -> Database";
+          demoStatus.style.color = "#38bdf8";
+          btnPlayDemo.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+          progress = (progress + 25) % 100;
+          progressBar.style.width = progress + "%";
+          demoTime.textContent = "00:24 / 00:30";
+        } else {
+          demoStatus.textContent = "Demo Paused";
+          demoStatus.style.color = "#94a3b8";
+          btnPlayDemo.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+        }
+      });
+
+      // 5. Interactive Chatbot Simulation
+      const chatBody = document.getElementById("chatBody");
+      const chatInput = document.getElementById("chatInput");
+      const chatSend = document.getElementById("chatSend");
+      const suggChips = document.querySelectorAll(".sugg-chip");
+
+      const responses = {
+        focus: "Yan Heng's core focus areas are **Algorithms**, **Artificial Intelligence (AI)**, and **Software Development**. He is actively interested in roles like Algorithms Engineer, AI Engineer, Full Stack, and Backend Engineer.",
+        degree: "Yan Heng is a first-year student pursuing a **Bachelor of Software Engineering (Honours)** at **Universiti Tunku Abdul Rahman (UTAR)**, based in Kuala Lumpur.",
+        projects: "His featured projects include: 1) **Travel Management System** (CLI in Python), 2) **Sport Ordering System** (CLI in C++), and 3) **Personal Webpage** deployed on GitHub Pages.",
+        learning: "He is currently expanding into **AI-Assisted Tech** (Copilot, Prompt Engineering), **Python AI Modules** (Pandas, NumPy, Scikit-Learn, PyTorch), and modern frameworks like **Java Spring Boot**, **PHP Laravel**, and **React Native**.",
+        contact: "You can reach Yan Heng via email at yanhenglau5@gmail.com or visit his GitHub profile at github.com/LYHeng07."
+      };
+
+      const appendMessage = (sender, text) => {
+        const bubble = document.createElement("div");
+        bubble.className = `chat-bubble ${sender === "user" ? "bubble-user" : "bubble-bot"}`;
+        bubble.textContent = text;
+        chatBody.appendChild(bubble);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      };
+
+      const handleUserQuery = (queryText) => {
+        if (!queryText.trim()) return;
+        appendMessage("user", queryText);
+        const lower = queryText.toLowerCase();
+
+        setTimeout(() => {
+          let reply = "I can tell you about Yan Heng's focus areas (Algorithms, AI, Software Dev), his UTAR Software Engineering degree, his projects in Python/C++, or what he's currently learning (Pandas, Spring Boot, React Native)!";
+          if (lower.includes("focus") || lower.includes("area") || lower.includes("algorithm") || lower.includes("ai")) {
+            reply = responses.focus;
+          } else if (lower.includes("utar") || lower.includes("degree") || lower.includes("education") || lower.includes("study")) {
+            reply = responses.degree;
+          } else if (lower.includes("project") || lower.includes("work") || lower.includes("system") || lower.includes("travel") || lower.includes("sport")) {
+            reply = responses.projects;
+          } else if (lower.includes("learn") || lower.includes("roadmap") || lower.includes("pandas") || lower.includes("framework") || lower.includes("spring")) {
+            reply = responses.learning;
+          } else if (lower.includes("contact") || lower.includes("email") || lower.includes("github")) {
+            reply = responses.contact;
+          }
+          appendMessage("bot", reply);
+        }, 400);
+      };
+
+      chatSend.addEventListener("click", () => {
+        const text = chatInput.value;
+        chatInput.value = "";
+        handleUserQuery(text);
+      });
+
+      chatInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const text = chatInput.value;
+          chatInput.value = "";
+          handleUserQuery(text);
+        }
+      });
+
+      suggChips.forEach(chip => {
+        chip.addEventListener("click", () => {
+          const msg = chip.getAttribute("data-msg");
+          handleUserQuery(msg);
+        });
+      });
     });
   </script>
 </body>
