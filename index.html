@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lau Yan Heng | Software Engineering Student</title>
+  <title>Lau Yan Heng | Software Engineering & Portfolio</title>
   <style>
     :root {
-      --bg-primary: #0b0f19;
-      --bg-secondary: #111827;
-      --card-bg: rgba(22, 30, 49, 0.7);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --card-border-hover: rgba(56, 189, 248, 0.4);
-      --accent-cyan: #38bdf8;
-      --accent-blue: #3b82f6;
+      --bg-dark: #070b14;
+      --bg-surface: #0d1527;
+      --bg-card: rgba(16, 26, 48, 0.75);
+      --card-border: rgba(56, 189, 248, 0.12);
+      --card-border-hover: rgba(56, 189, 248, 0.45);
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.25);
+      --accent-blue: #2563eb;
       --accent-indigo: #6366f1;
-      --text-main: #f1f5f9;
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-subtle: #64748b;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -26,599 +27,1386 @@
       padding: 0;
     }
 
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-main);
-      font-family: var(--font-family);
-      line-height: 1.65;
-      position: relative;
-      overflow-x: hidden;
-      min-height: 100vh;
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* Subtle background glow effect */
-    body::before {
-      content: "";
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Background Glow */
+    .ambient-glow {
       position: fixed;
-      top: -150px;
+      top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 700px;
-      height: 450px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(99, 102, 241, 0.05) 50%, transparent 80%);
+      width: 100vw;
+      height: 600px;
+      background: radial-gradient(circle at 50% 15%, rgba(37, 99, 235, 0.16) 0%, rgba(99, 102, 241, 0.08) 40%, transparent 75%);
       pointer-events: none;
       z-index: 0;
     }
 
-    .wrapper {
-      position: relative;
-      z-index: 1;
-      max-width: 900px;
+    /* Navigation Bar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1rem 2rem;
+    }
+
+    .nav-container {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
-    }
-
-    /* Top Bar / Header */
-    header {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      text-align: center;
-      padding: 2.5rem 1rem 3.5rem;
-      border-bottom: 1px solid var(--card-border);
-      margin-bottom: 3rem;
     }
 
-    .avatar-badge {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #2563eb, #38bdf8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: #ffffff;
-      box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.35);
-      margin-bottom: 1.25rem;
-    }
-
-    .name-title {
-      font-size: 2.4rem;
+    .nav-logo {
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: -0.025em;
-      background: linear-gradient(to right, #ffffff, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
-    .status-tag {
+    .nav-logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.35rem 0.9rem;
-      border-radius: 9999px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--accent-cyan);
-      font-size: 0.88rem;
-      font-weight: 500;
-      margin-bottom: 1.5rem;
-    }
-
-    .status-indicator {
-      width: 8px;
-      height: 8px;
-      background-color: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 8px #10b981;
-    }
-
-    /* GitHub Link Button with Icon */
-    .github-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.65rem 1.4rem;
-      background-color: #1f293d;
+      background: linear-gradient(135deg, var(--accent-blue), #0284c7);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.45rem 1.1rem;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.25s ease;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
     }
 
-    .github-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.45);
     }
 
-    .github-btn:hover {
-      background-color: #2a3754;
-      border-color: var(--accent-cyan);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.2);
-    }
-
-    /* Section Styling */
-    section {
-      margin-bottom: 3.5rem;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .section-num {
-      font-family: monospace;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.1);
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-    }
-
-    .section-title {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: -0.015em;
-    }
-
-    /* Glassmorphism Card Style */
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      transition: all 0.25s ease;
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
       position: relative;
+      z-index: 1;
     }
 
-    .card:hover {
-      border-color: var(--card-border-hover);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      transform: translateY(-2px);
-    }
-
-    /* 1. Self-Introduction */
-    .intro-card p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      margin-bottom: 1rem;
-    }
-
-    .intro-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .intro-card strong {
-      color: var(--text-main);
-    }
-
-    /* 2. Skills Grid */
-    .skills-grid {
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
-      gap: 1rem;
-    }
-
-    .skill-box {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 1.1rem 0.75rem;
-      display: flex;
-      flex-direction: column;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
       align-items: center;
-      gap: 0.65rem;
-      text-align: center;
-      transition: all 0.2s ease;
     }
 
-    .skill-box:hover {
-      border-color: var(--accent-cyan);
-      background: rgba(30, 41, 65, 0.85);
-      transform: translateY(-3px);
-    }
-
-    .skill-icon {
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .skill-icon svg {
-      width: 36px;
-      height: 36px;
-    }
-
-    .skill-name {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    /* 3. Project Experience */
-    .projects-list {
+    .hero-content {
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
     }
 
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
+    .hero-greeting {
+      display: inline-flex;
+      align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
-    .project-title {
-      font-size: 1.25rem;
-      font-weight: 700;
+    .hero-name {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
       color: #ffffff;
     }
 
-    .project-type {
-      font-size: 0.8rem;
+    .hero-name span {
+      background: linear-gradient(to right, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
       font-weight: 600;
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.1);
-      padding: 0.15rem 0.55rem;
-      border-radius: 4px;
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      color: #cbd5e1;
     }
 
-    .project-desc {
+    .hero-desc {
       color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 1rem;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      max-width: 580px;
     }
 
-    .tech-tags {
+    /* Target Interests Chips */
+    .interests-group {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
+      margin-top: 0.25rem;
     }
 
-    .tech-tag {
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 0.2rem 0.6rem;
+    .interest-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(30, 41, 59, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #94a3b8;
     }
 
-    /* 4. Achievement */
-    .achievements-grid {
+    .interest-pill.focus {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--primary);
+    }
+
+    /* Action Buttons (GitHub & Email beside each other) */
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-github {
+      background: #111827;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-github:hover {
+      background: #1f2937;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+
+    .btn-email {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(56, 189, 248, 0.2));
+      color: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-email:hover {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.4), rgba(56, 189, 248, 0.35));
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+
+    .btn-icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Hero Tech Visual (replacing person photo with an aesthetic code terminal / tech card) */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .tech-frame {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(13, 21, 39, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.6), 0 0 25px rgba(56, 189, 248, 0.12);
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .tech-frame:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .tech-header-bar {
+      background: rgba(22, 32, 56, 0.8);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .terminal-title {
+      font-size: 0.8rem;
+      font-family: monospace;
+      color: #94a3b8;
+    }
+
+    .tech-body {
+      padding: 1.5rem;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .code-line {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .c-purple { color: #c084fc; }
+    .c-blue { color: #60a5fa; }
+    .c-cyan { color: #38bdf8; }
+    .c-green { color: #4ade80; }
+    .c-yellow { color: #fde047; }
+    .c-comment { color: #64748b; font-style: italic; }
+
+    .floating-badge {
+      position: absolute;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ffffff;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      animation: float 4s ease-in-out infinite alternate;
+    }
+
+    .badge-top {
+      top: -15px;
+      right: -10px;
+    }
+
+    .badge-bottom {
+      bottom: -15px;
+      left: -10px;
+      animation-delay: -2s;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-8px); }
+    }
+
+    /* Highlight Bar (Stats / Quick Highlights) */
+    .highlights-bar {
+      margin: 2rem 0 4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 1.25rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .highlight-item h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .highlight-item p {
+      font-size: 0.85rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Section Headers */
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-heading {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    /* 1. About Me (2-Column Layout like the template image) */
+    .about-section {
+      padding: 3rem 0;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+
+    .about-main-card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 2.25rem;
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .about-main-card h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .about-main-card p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    .about-details-card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      justify-content: center;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
       gap: 1rem;
     }
 
-    .achievement-item {
-      display: flex;
-      gap: 1.2rem;
-      align-items: flex-start;
-    }
-
-    .achievement-icon {
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
+    .detail-icon {
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(99, 102, 241, 0.2));
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent-cyan);
+      flex-shrink: 0;
+      color: var(--primary);
     }
 
-    .achievement-icon svg {
-      width: 22px;
-      height: 22px;
+    .detail-icon svg {
+      width: 20px;
+      height: 20px;
     }
 
-    .achievement-content h4 {
-      font-size: 1.1rem;
+    .detail-info h5 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      margin-bottom: 0.2rem;
+    }
+
+    .detail-info p {
+      font-size: 0.98rem;
       color: #ffffff;
-      margin-bottom: 0.25rem;
-      font-weight: 600;
+      font-weight: 500;
     }
 
-    .achievement-content p {
+    /* 2. Skills & Professional Software */
+    .skills-section {
+      padding: 3rem 0;
+    }
+
+    .sub-section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .sub-section-title span {
+      width: 6px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .tech-card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1.25rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-card:hover {
+      border-color: var(--card-border-hover);
+      background: rgba(22, 36, 66, 0.85);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .tech-logo {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tech-logo svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .tech-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* 3. Project Experience (Image Card Style) */
+    .projects-section {
+      padding: 3rem 0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Visual preview header on top of each card */
+    .project-banner {
+      height: 160px;
+      position: relative;
+      background: linear-gradient(135deg, #0e1e38, #1e293b);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 1.5rem;
+    }
+
+    .project-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.15), transparent 70%);
+    }
+
+    .banner-art {
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px dashed rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+      position: relative;
+      z-index: 1;
+    }
+
+    .banner-art svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .banner-art span {
+      font-size: 0.82rem;
+      font-family: monospace;
+      color: #cbd5e1;
+    }
+
+    .project-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .badge-type {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .project-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-summary {
       color: var(--text-muted);
-      font-size: 0.93rem;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .tech-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      list-style: none;
+    }
+
+    .tech-pill {
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+    }
+
+    /* 4. Achievements */
+    .achieve-section {
+      padding: 3rem 0;
+    }
+
+    .achieve-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .achieve-card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      transition: all 0.25s ease;
+    }
+
+    .achieve-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-3px);
+    }
+
+    .achieve-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
+    .achieve-icon-box svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .achieve-info h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+
+    .achieve-info p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--card-border);
-      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2.5rem 0;
+      margin-top: 4rem;
       text-align: center;
       color: var(--text-subtle);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
 
-    footer a {
-      color: var(--accent-cyan);
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
       text-decoration: none;
+      transition: color 0.2s ease;
     }
 
-    footer a:hover {
-      text-decoration: underline;
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Scroll Down Animation Effects */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 2rem;
+      }
+
+      .hero-name {
+        font-size: 2.5rem;
+      }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .highlights-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .highlights-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <!-- Header / Hero -->
-    <header>
-      <div class="avatar-badge">YH</div>
-      <h1 class="name-title">Lau Yan Heng</h1>
-      <div class="status-tag">
-        <span class="status-indicator"></span>
-        First-year UTAR Student &bull; Software Engineering Degree
-      </div>
-      <a class="github-btn" href="https://github.com/LYHeng07" target="_blank" rel="noopener noreferrer">
-        <!-- GitHub Official SVG Icon -->
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-        </svg>
+  <!-- Ambient top glow -->
+  <div class="ambient-glow"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="nav-logo">Lau <span>Yan Heng</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+      </ul>
+      <a href="https://github.com/LYHeng07" target="_blank" rel="noopener noreferrer" class="nav-btn">
+        <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         GitHub Profile
       </a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-content">
+        <div class="hero-greeting">
+          <span>&bull;</span> Welcome to my portfolio
+        </div>
+        <h1 class="hero-name">
+          Lau Yan Heng<br />
+          <span>Software Engineer</span>
+        </h1>
+        <p class="hero-subtitle">
+          First-year Software Engineering Degree Student at UTAR
+        </p>
+        <p class="hero-desc">
+          Building resilient systems, elegant algorithms, and modern software architectures. Based in Kuala Lumpur, Malaysia.
+        </p>
+
+        <!-- Focus & Interests Chips -->
+        <div>
+          <div class="interests-group">
+            <span class="interest-pill focus">Focus: Algorithms</span>
+            <span class="interest-pill focus">Focus: AI</span>
+            <span class="interest-pill focus">Focus: Software Development</span>
+          </div>
+          <div class="interests-group" style="margin-top: 0.4rem;">
+            <span class="interest-pill">Algorithms Engineer</span>
+            <span class="interest-pill">AI Eng</span>
+            <span class="interest-pill">Full Stack</span>
+            <span class="interest-pill">Backend Eng</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons: GitHub & Email side by side -->
+        <div class="hero-actions">
+          <a class="action-btn btn-github" href="https://github.com/LYHeng07" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a class="action-btn btn-email" href="mailto:yanhenglau5@gmail.com">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            yanhenglau5@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Visual (Replacing picture with dynamic developer tech terminal window) -->
+      <div class="hero-visual">
+        <div class="tech-frame">
+          <div class="tech-header-bar">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="terminal-title">developer@utar:~</span>
+            <span style="font-size: 0.75rem; color: #4ade80;">Online</span>
+          </div>
+          <div class="tech-body">
+            <span class="code-line c-comment">// Lau Yan Heng &bull; Profile Init</span>
+            <span class="code-line"><span class="c-purple">const</span> developer = {</span>
+            <span class="code-line">&nbsp;&nbsp;name: <span class="c-green">'Lau Yan Heng'</span>,</span>
+            <span class="code-line">&nbsp;&nbsp;education: <span class="c-green">'UTAR Malaysia'</span>,</span>
+            <span class="code-line">&nbsp;&nbsp;degree: <span class="c-green">'Software Engineering'</span>,</span>
+            <span class="code-line">&nbsp;&nbsp;location: <span class="c-green">'Kuala Lumpur, MY'</span>,</span>
+            <span class="code-line">&nbsp;&nbsp;focus: [<span class="c-cyan">'Algorithms'</span>, <span class="c-cyan">'AI'</span>, <span class="c-cyan">'Software Dev'</span>],</span>
+            <span class="code-line">&nbsp;&nbsp;status: <span class="c-yellow">'Active & Ready to Build'</span></span>
+            <span class="code-line">};</span>
+            <span class="code-line c-comment" style="margin-top: 0.5rem;">// Primary Target Stack</span>
+            <span class="code-line"><span class="c-blue">developer</span>.deploySystem(<span class="c-green">'C++'</span>, <span class="c-green">'Python'</span>, <span class="c-green">'Web'</span>);</span>
+          </div>
+        </div>
+
+        <!-- Floating Badges -->
+        <div class="floating-badge badge-top">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          Algorithms & AI
+        </div>
+        <div class="floating-badge badge-bottom">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Clean Engineering
+        </div>
+      </div>
     </header>
 
-    <main>
-      <!-- 1. Self-Introduction -->
-      <section id="introduction">
-        <div class="section-header">
-          <span class="section-num">01</span>
-          <h2 class="section-title">Self-Introduction</h2>
-        </div>
-        <div class="card intro-card">
+    <!-- Highlights Strip -->
+    <div class="highlights-bar reveal">
+      <div class="highlight-item">
+        <h4>First-Year</h4>
+        <p>Software Engineering</p>
+      </div>
+      <div class="highlight-item">
+        <h4>UTAR</h4>
+        <p>Universiti Tunku Abdul Rahman</p>
+      </div>
+      <div class="highlight-item">
+        <h4>Kuala Lumpur</h4>
+        <p>Based in Malaysia</p>
+      </div>
+      <div class="highlight-item">
+        <h4>Algorithms & AI</h4>
+        <p>Primary Focus</p>
+      </div>
+    </div>
+
+    <!-- 1. Self-Introduction / About Me -->
+    <section id="about" class="about-section reveal">
+      <div class="section-title-wrap">
+        <span class="section-tag">01. Overview</span>
+        <h2 class="section-heading">About Me</h2>
+      </div>
+
+      <div class="about-layout">
+        <!-- Main Bio Card -->
+        <div class="about-main-card">
+          <h3>Driven by Code, Algorithms & Software Innovation</h3>
           <p>
-            Hello! I am <strong>Lau Yan Heng</strong>, a passionate first-year <strong>Software Engineering Degree</strong> student at <strong>Universiti Tunku Abdul Rahman (UTAR)</strong>.
+            I am a first-year <strong>Software Engineering Degree</strong> undergraduate at <strong>Universiti Tunku Abdul Rahman (UTAR)</strong>, based in <strong>Kuala Lumpur</strong>.
           </p>
           <p>
-            I have a strong interest in software design, algorithmic problem solving, and building efficient computer systems. Whether working on command-line interface utilities, database integrations, or responsive web platforms, I focus on writing clear, structured, and reliable code. I am continually expanding my technical repertoire and actively exploring modern developer practices.
+            My core technical focus centers on <strong>Algorithms, Artificial Intelligence, and Robust Software Development</strong>. I am enthusiastic about designing efficient solutions for complex computational challenges, developing clean backend logic, and engineering responsive full-stack applications.
+          </p>
+          <p>
+            I am passionate about career opportunities in <strong>Algorithms Engineering, AI Engineering, Full Stack Development, and Backend Systems</strong>.
           </p>
         </div>
-      </section>
 
-      <!-- 2. Skills -->
-      <section id="skills">
-        <div class="section-header">
-          <span class="section-num">02</span>
-          <h2 class="section-title">Technical Skills</h2>
-        </div>
-        <div class="skills-grid">
-          <!-- Python -->
-          <div class="skill-box">
-            <div class="skill-icon">
-              <svg viewBox="0 0 128 128" fill="none">
-                <path d="M63.5 8C43.3 8 44.5 16.7 44.5 16.7L44.6 25.8H64v2.7H31.8s-13.8-1.5-13.8 22.3 12.1 23.3 12.1 23.3h7.2v-10.2s-.4-12.1 11.9-12.1h20.6s11.5.2 11.5-11.3V19.3S87 8 63.5 8zm-11 7.2a3.8 3.8 0 110 7.6 3.8 3.8 0 010-7.6z" fill="#387EB8"/>
-                <path d="M64.5 120c20.2 0 19-8.7 19-8.7l-.1-9.1H64v-2.7h32.2s13.8 1.5 13.8-22.3-12.1-23.3-12.1-23.3h-7.2v10.2s.4 12.1-11.9 12.1H58.2s-11.5-.2-11.5 11.3v16.2s-1.7 11.3 21.8 11.3zm11-7.2a3.8 3.8 0 110-7.6 3.8 3.8 0 010-7.6z" fill="#FFE052"/>
+        <!-- Details Card -->
+        <div class="about-details-card">
+          <div class="detail-row">
+            <div class="detail-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
               </svg>
             </div>
-            <span class="skill-name">Python</span>
-          </div>
-
-          <!-- C++ -->
-          <div class="skill-box">
-            <div class="skill-icon">
-              <svg viewBox="0 0 128 128">
-                <path fill="#00599C" d="M64 14L18 40.5v53L64 120l46-26.5v-53L64 14z"/>
-                <path fill="#004482" d="M64 14v106l46-26.5v-53L64 14z"/>
-                <path fill="#FFFFFF" d="M72.2 47.9c-2.9-2.9-7.2-4.5-12.1-4.5-10.8 0-18.7 7.7-18.7 18.2v4.8c0 10.5 7.9 18.2 18.7 18.2 4.9 0 9.2-1.6 12.1-4.5v9.1c-3.5 1.7-8 2.6-12.6 2.6-16.7 0-27.4-10.9-27.4-25.4v-4.8c0-14.5 10.7-25.4 27.4-25.4 4.6 0 9.1.9 12.6 2.6v9.1zm12.3 12.6h3.8v-3.8h3.8v3.8h3.8v3.8h-3.8v3.8h-3.8v-3.8h-3.8v-3.8zm16.7 0H105v-3.8h3.8v3.8h3.8v3.8h-3.8v3.8H105v-3.8h-3.8v-3.8z"/>
-              </svg>
-            </div>
-            <span class="skill-name">C++</span>
-          </div>
-
-          <!-- HTML5 -->
-          <div class="skill-box">
-            <div class="skill-icon">
-              <svg viewBox="0 0 128 128">
-                <path fill="#E44D26" d="M19.1 113.6L9.6 7.4h108.8l-9.5 106.1-45 12.5"/>
-                <path fill="#F16529" d="M64 116.8l37.2-10.3 8-89.8H64v100.1z"/>
-                <path fill="#EBEBEB" d="M64 52.8H46.4l-1.2-13.8H64V25.3H30.6l3.7 41.3H64V52.8zm0 35.8l-.2.1-15.6-4.2-1-11.2H33.5l2 22.3 28.5 7.9V88.6z"/>
-                <path fill="#FFFFFF" d="M63.9 52.8h17.6l-1.6 18.4-16 4.3v13.8l28.5-7.9 2.2-24.8.4-3.8.4-4.8.9-10.8H63.9v13.7zm0-27.5h33.4l-.4 4.8-.8 8.9H63.9V25.3z"/>
-              </svg>
-            </div>
-            <span class="skill-name">HTML5</span>
-          </div>
-
-          <!-- CSS3 -->
-          <div class="skill-box">
-            <div class="skill-icon">
-              <svg viewBox="0 0 128 128">
-                <path fill="#1572B6" d="M19.1 113.6L9.6 7.4h108.8l-9.5 106.1-45 12.5"/>
-                <path fill="#33A9DC" d="M64 116.8l37.2-10.3 8-89.8H64v100.1z"/>
-                <path fill="#EBEBEB" d="M64 52.8H46.4l-1.2-13.8H64V25.3H30.6l3.7 41.3H64V52.8zm0 35.8l-.2.1-15.6-4.2-1-11.2H33.5l2 22.3 28.5 7.9V88.6z"/>
-                <path fill="#FFFFFF" d="M81.5 52.8l1.6-18.4H63.9V20.7h33.4l-.4 4.8-2.6 28.8-.4 4.8-3.1 34.6-26.8 7.4v-13.8l16-4.3 1.5-17.2z"/>
-              </svg>
-            </div>
-            <span class="skill-name">CSS3</span>
-          </div>
-
-          <!-- JavaScript -->
-          <div class="skill-box">
-            <div class="skill-icon">
-              <svg viewBox="0 0 128 128">
-                <path fill="#F7DF1E" d="M6.3 6.3h115.4v115.4H6.3z"/>
-                <path d="M72.2 101.4c2.8 4.7 6.6 8.1 13.5 8.1 5.7 0 9.3-2.8 9.3-6.8 0-4.7-3.7-6.4-10.1-9.2-9.1-3.9-15.2-8.8-15.2-19.3 0-9.6 7.3-16.9 18.7-16.9 8.1 0 13.9 2.9 18 10.3l-8.5 5.5c-2.1-3.7-4.4-5.2-9.5-5.2-4.2 0-7.2 2.6-7.2 5.8 0 4 2.7 5.7 8.8 8.3 10.5 4.5 16.7 9.2 16.7 19.9 0 11.4-8.9 17.7-21.2 17.7-11.8 0-19.1-5.6-22.7-13.6l9.4-6.6zm-35.1 1.2c2.1 3.7 4 6.7 8.1 6.7 4.2 0 6.9-1.7 6.9-8.3V67.8h12.3v33.4c0 13.3-7.8 19.2-19.1 19.2-10.3 0-16.3-5.3-19.4-12.8l11.2-5z"/>
-              </svg>
-            </div>
-            <span class="skill-name">JavaScript</span>
-          </div>
-
-          <!-- Java -->
-          <div class="skill-box">
-            <div class="skill-icon">
-              <svg viewBox="0 0 128 128">
-                <path fill="#E76F00" d="M47.7 95.8c-7.9 2.1-13.8 2.2-13.8 2.2s11.5 1.5 25.1-.3c15.8-2 23.3-6.5 23.3-6.5s-4.6 2.1-13.2 3.5c-11.6 1.8-15.6 1.1-21.4 1.1zm24.6-13.8c7.4-4.8 11.2-10.9 11.2-10.9s-3.7 3.3-10.4 6c-11.3 4.5-27.4 3.7-38.9.7-4.1-1.1-7.8-2.4-7.8-2.4s3.3 2.1 9.4 3.6c13.7 3.4 28.5 2.1 36.5-3zm7.8-19.2s4.9 3.8-4.4 7.2c-11.5 4.1-24.1 3.5-38.6-.2-6.5-1.7-12.4-4-12.4-4s4.4 2.4 12.8 4.3c15.8 3.5 32.5 3.3 42.6-2.5 7.6-4.4 0-4.8 0-4.8zm-9.3-18.7c1.4 4.5-3.3 8.6-8.9 12-4.5 2.7-10 4.9-10 4.9s4.8-.8 9.3-3.1c6.5-3.4 9.8-7.3 9.6-13.8zm11.7-16.8s-7.1 8-16.3 15.6c-6.8 5.6-14.3 11-14.3 11s8.4-3.5 15.5-8.4c8.4-5.8 15.1-18.2 15.1-18.2z"/>
-                <path fill="#5382A1" d="M60.1 11.5s13.4 11.7-12.8 31.9c-20.9 16.1-4.7 25.2-4.7 25.2s-10.1-7.6 2.4-19.4c12.2-11.5 18.5-19.9 15.1-37.7zm24.8 84.7c-3.1 3.6-13.7 6.8-26.6 7-15.9.2-32.9-4.2-32.9-4.2s5.1 2.4 17.5 4.4c14.7 2.4 33.7 1.8 43.8-3.4 4.9-2.5 7.3-6.3 7.3-6.3s-4 1.1-9.1 2.5zm-57.7 13.9s7.4 3.5 25.1 4c20.3.6 37.8-3.4 37.8-3.4s-6.3 2.5-20.4 4c-16.4 1.8-33.8.3-42.5-4.6z"/>
-              </svg>
-            </div>
-            <span class="skill-name">Java</span>
-          </div>
-
-          <!-- SQL -->
-          <div class="skill-box">
-            <div class="skill-icon">
-              <svg viewBox="0 0 128 128" fill="none">
-                <path d="M64 16C40 16 20 22.3 20 30v68c0 7.7 20 14 44 14s44-6.3 44-14V30c0-7.7-20-14-44-14z" fill="#0284C7" fill-opacity="0.15"/>
-                <path d="M108 30c0 7.7-20 14-44 14S20 37.7 20 30s20-14 44-14 44 6.3 44 14z" stroke="#38BDF8" stroke-width="6"/>
-                <path d="M20 30v22c0 7.7 20 14 44 14s44-6.3 44-14V30" stroke="#38BDF8" stroke-width="6"/>
-                <path d="M20 52v24c0 7.7 20 14 44 14s44-6.3 44-14V52" stroke="#38BDF8" stroke-width="6"/>
-                <path d="M20 74v24c0 7.7 20 14 44 14s44-6.3 44-14V74" stroke="#38BDF8" stroke-width="6"/>
-              </svg>
-            </div>
-            <span class="skill-name">SQL</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Project Experience -->
-      <section id="projects">
-        <div class="section-header">
-          <span class="section-num">03</span>
-          <h2 class="section-title">Project Experience</h2>
-        </div>
-        <div class="projects-list">
-          <!-- Project 1: Personal Webpage -->
-          <div class="card">
-            <div class="project-header">
-              <h3 class="project-title">Personal Webpage</h3>
-              <span class="project-type">Web Development</span>
-            </div>
-            <p class="project-desc">
-              Designed and deployed a responsive developer portfolio page hosted directly on GitHub Pages. Features a streamlined UI with custom styles, clean semantic markup, and optimized mobile layouts.
-            </p>
-            <div class="tech-tags">
-              <span class="tech-tag">HTML5</span>
-              <span class="tech-tag">CSS3</span>
-              <span class="tech-tag">GitHub Pages</span>
-              <span class="tech-tag">Git</span>
+            <div class="detail-info">
+              <h5>Location</h5>
+              <p>Kuala Lumpur, Malaysia</p>
             </div>
           </div>
 
-          <!-- Project 2: Travel System -->
-          <div class="card">
-            <div class="project-header">
-              <h3 class="project-title">Travel System</h3>
-              <span class="project-type">Command Interface</span>
-            </div>
-            <p class="project-desc">
-              Engineered a console-based travel booking and itinerary management system in Python. Implemented user input validation, package browsing, automated cost calculations, and structured data handling.
-            </p>
-            <div class="tech-tags">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">CLI</span>
-              <span class="tech-tag">Data Processing</span>
-              <span class="tech-tag">OOP</span>
-            </div>
-          </div>
-
-          <!-- Project 3: Sport Ordering System -->
-          <div class="card">
-            <div class="project-header">
-              <h3 class="project-title">Sport Ordering System</h3>
-              <span class="project-type">Command Interface</span>
-            </div>
-            <p class="project-desc">
-              Developed a terminal-driven sport facility and equipment ordering system utilizing C++. Utilized core data structures, modular function design, file management, and order transaction logic.
-            </p>
-            <div class="tech-tags">
-              <span class="tech-tag">C++</span>
-              <span class="tech-tag">CLI</span>
-              <span class="tech-tag">Data Structures</span>
-              <span class="tech-tag">Algorithms</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Achievement -->
-      <section id="achievements">
-        <div class="section-header">
-          <span class="section-num">04</span>
-          <h2 class="section-title">Achievements</h2>
-        </div>
-        <div class="card achievements-grid">
-          <!-- Item 1 -->
-          <div class="achievement-item">
-            <div class="achievement-icon">
-              <!-- Academic Cap SVG -->
+          <div class="detail-row">
+            <div class="detail-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
                 <path d="M6 12v5c3 3 9 3 12 0v-5"/>
               </svg>
             </div>
-            <div class="achievement-content">
-              <h4>Universiti Tunku Abdul Rahman (UTAR)</h4>
-              <p>Admitted into the Bachelor of Software Engineering (Honours) program, building foundational excellence in computing and software design.</p>
+            <div class="detail-info">
+              <h5>Education</h5>
+              <p>UTAR (Bachelor of Software Engineering)</p>
             </div>
           </div>
 
-          <!-- Item 2 -->
-          <div class="achievement-item">
-            <div class="achievement-icon">
-              <!-- Code / Terminal SVG -->
+          <div class="detail-row">
+            <div class="detail-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6"/>
-                <polyline points="8 6 2 12 8 18"/>
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
               </svg>
             </div>
-            <div class="achievement-content">
-              <h4>Command Interface Application Development</h4>
-              <p>Successfully designed and delivered comprehensive CLI software solutions in both Python and C++ featuring complex transaction and menu logic.</p>
+            <div class="detail-info">
+              <h5>Email</h5>
+              <p>yanhenglau5@gmail.com</p>
             </div>
           </div>
 
-          <!-- Item 3 -->
-          <div class="achievement-item">
-            <div class="achievement-icon">
-              <!-- Award / Star SVG -->
+          <div class="detail-row">
+            <div class="detail-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8" r="7"/>
-                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
               </svg>
             </div>
-            <div class="achievement-content">
-              <h4>Continuous Technical Upskilling</h4>
-              <p>Demonstrated active independent learning across 7 core programming and query languages (Python, C++, Java, JS, HTML, CSS, SQL).</p>
+            <div class="detail-info">
+              <h5>Interested Roles</h5>
+              <p>Algorithms, AI, Full Stack & Backend Eng</p>
             </div>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <!-- Footer -->
-    <footer>
-      <p>&copy; 2026 Lau Yan Heng &bull; <a href="https://github.com/LYHeng07" target="_blank" rel="noopener noreferrer">github.com/LYHeng07</a></p>
-    </footer>
+    <!-- 2. Skills & Software -->
+    <section id="skills" class="skills-section reveal">
+      <div class="section-title-wrap">
+        <span class="section-tag">02. Stack</span>
+        <h2 class="section-heading">Skills & Software</h2>
+      </div>
+
+      <!-- Programming Languages -->
+      <div class="sub-section-title">
+        <span></span> Programming Languages
+      </div>
+      <div class="cards-grid">
+        <!-- Python -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128" fill="none">
+              <path d="M63.5 8C43.3 8 44.5 16.7 44.5 16.7L44.6 25.8H64v2.7H31.8s-13.8-1.5-13.8 22.3 12.1 23.3 12.1 23.3h7.2v-10.2s-.4-12.1 11.9-12.1h20.6s11.5.2 11.5-11.3V19.3S87 8 63.5 8zm-11 7.2a3.8 3.8 0 110 7.6 3.8 3.8 0 010-7.6z" fill="#387EB8"/>
+              <path d="M64.5 120c20.2 0 19-8.7 19-8.7l-.1-9.1H64v-2.7h32.2s13.8 1.5 13.8-22.3-12.1-23.3-12.1-23.3h-7.2v10.2s.4 12.1-11.9 12.1H58.2s-11.5-.2-11.5 11.3v16.2s-1.7 11.3 21.8 11.3zm11-7.2a3.8 3.8 0 110-7.6 3.8 3.8 0 010-7.6z" fill="#FFE052"/>
+            </svg>
+          </div>
+          <span class="tech-title">Python</span>
+        </div>
+
+        <!-- C++ -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128">
+              <path fill="#00599C" d="M64 14L18 40.5v53L64 120l46-26.5v-53L64 14z"/>
+              <path fill="#004482" d="M64 14v106l46-26.5v-53L64 14z"/>
+              <path fill="#FFFFFF" d="M72.2 47.9c-2.9-2.9-7.2-4.5-12.1-4.5-10.8 0-18.7 7.7-18.7 18.2v4.8c0 10.5 7.9 18.2 18.7 18.2 4.9 0 9.2-1.6 12.1-4.5v9.1c-3.5 1.7-8 2.6-12.6 2.6-16.7 0-27.4-10.9-27.4-25.4v-4.8c0-14.5 10.7-25.4 27.4-25.4 4.6 0 9.1.9 12.6 2.6v9.1zm12.3 12.6h3.8v-3.8h3.8v3.8h3.8v3.8h-3.8v3.8h-3.8v-3.8h-3.8v-3.8zm16.7 0H105v-3.8h3.8v3.8h3.8v3.8h-3.8v3.8H105v-3.8h-3.8v-3.8z"/>
+            </svg>
+          </div>
+          <span class="tech-title">C++</span>
+        </div>
+
+        <!-- HTML5 -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128">
+              <path fill="#E44D26" d="M19.1 113.6L9.6 7.4h108.8l-9.5 106.1-45 12.5"/>
+              <path fill="#F16529" d="M64 116.8l37.2-10.3 8-89.8H64v100.1z"/>
+              <path fill="#EBEBEB" d="M64 52.8H46.4l-1.2-13.8H64V25.3H30.6l3.7 41.3H64V52.8zm0 35.8l-.2.1-15.6-4.2-1-11.2H33.5l2 22.3 28.5 7.9V88.6z"/>
+              <path fill="#FFFFFF" d="M63.9 52.8h17.6l-1.6 18.4-16 4.3v13.8l28.5-7.9 2.2-24.8.4-3.8.4-4.8.9-10.8H63.9v13.7zm0-27.5h33.4l-.4 4.8-.8 8.9H63.9V25.3z"/>
+            </svg>
+          </div>
+          <span class="tech-title">HTML5</span>
+        </div>
+
+        <!-- CSS3 -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128">
+              <path fill="#1572B6" d="M19.1 113.6L9.6 7.4h108.8l-9.5 106.1-45 12.5"/>
+              <path fill="#33A9DC" d="M64 116.8l37.2-10.3 8-89.8H64v100.1z"/>
+              <path fill="#EBEBEB" d="M64 52.8H46.4l-1.2-13.8H64V25.3H30.6l3.7 41.3H64V52.8zm0 35.8l-.2.1-15.6-4.2-1-11.2H33.5l2 22.3 28.5 7.9V88.6z"/>
+              <path fill="#FFFFFF" d="M81.5 52.8l1.6-18.4H63.9V20.7h33.4l-.4 4.8-2.6 28.8-.4 4.8-3.1 34.6-26.8 7.4v-13.8l16-4.3 1.5-17.2z"/>
+            </svg>
+          </div>
+          <span class="tech-title">CSS3</span>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128">
+              <path fill="#F7DF1E" d="M6.3 6.3h115.4v115.4H6.3z"/>
+              <path d="M72.2 101.4c2.8 4.7 6.6 8.1 13.5 8.1 5.7 0 9.3-2.8 9.3-6.8 0-4.7-3.7-6.4-10.1-9.2-9.1-3.9-15.2-8.8-15.2-19.3 0-9.6 7.3-16.9 18.7-16.9 8.1 0 13.9 2.9 18 10.3l-8.5 5.5c-2.1-3.7-4.4-5.2-9.5-5.2-4.2 0-7.2 2.6-7.2 5.8 0 4 2.7 5.7 8.8 8.3 10.5 4.5 16.7 9.2 16.7 19.9 0 11.4-8.9 17.7-21.2 17.7-11.8 0-19.1-5.6-22.7-13.6l9.4-6.6zm-35.1 1.2c2.1 3.7 4 6.7 8.1 6.7 4.2 0 6.9-1.7 6.9-8.3V67.8h12.3v33.4c0 13.3-7.8 19.2-19.1 19.2-10.3 0-16.3-5.3-19.4-12.8l11.2-5z"/>
+            </svg>
+          </div>
+          <span class="tech-title">JavaScript</span>
+        </div>
+
+        <!-- Java -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128">
+              <path fill="#E76F00" d="M47.7 95.8c-7.9 2.1-13.8 2.2-13.8 2.2s11.5 1.5 25.1-.3c15.8-2 23.3-6.5 23.3-6.5s-4.6 2.1-13.2 3.5c-11.6 1.8-15.6 1.1-21.4 1.1zm24.6-13.8c7.4-4.8 11.2-10.9 11.2-10.9s-3.7 3.3-10.4 6c-11.3 4.5-27.4 3.7-38.9.7-4.1-1.1-7.8-2.4-7.8-2.4s3.3 2.1 9.4 3.6c13.7 3.4 28.5 2.1 36.5-3zm7.8-19.2s4.9 3.8-4.4 7.2c-11.5 4.1-24.1 3.5-38.6-.2-6.5-1.7-12.4-4-12.4-4s4.4 2.4 12.8 4.3c15.8 3.5 32.5 3.3 42.6-2.5 7.6-4.4 0-4.8 0-4.8zm-9.3-18.7c1.4 4.5-3.3 8.6-8.9 12-4.5 2.7-10 4.9-10 4.9s4.8-.8 9.3-3.1c6.5-3.4 9.8-7.3 9.6-13.8zm11.7-16.8s-7.1 8-16.3 15.6c-6.8 5.6-14.3 11-14.3 11s8.4-3.5 15.5-8.4c8.4-5.8 15.1-18.2 15.1-18.2z"/>
+              <path fill="#5382A1" d="M60.1 11.5s13.4 11.7-12.8 31.9c-20.9 16.1-4.7 25.2-4.7 25.2s-10.1-7.6 2.4-19.4c12.2-11.5 18.5-19.9 15.1-37.7zm24.8 84.7c-3.1 3.6-13.7 6.8-26.6 7-15.9.2-32.9-4.2-32.9-4.2s5.1 2.4 17.5 4.4c14.7 2.4 33.7 1.8 43.8-3.4 4.9-2.5 7.3-6.3 7.3-6.3s-4 1.1-9.1 2.5zm-57.7 13.9s7.4 3.5 25.1 4c20.3.6 37.8-3.4 37.8-3.4s-6.3 2.5-20.4 4c-16.4 1.8-33.8.3-42.5-4.6z"/>
+            </svg>
+          </div>
+          <span class="tech-title">Java</span>
+        </div>
+
+        <!-- SQL -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128" fill="none">
+              <path d="M64 16C40 16 20 22.3 20 30v68c0 7.7 20 14 44 14s44-6.3 44-14V30c0-7.7-20-14-44-14z" fill="#0284C7" fill-opacity="0.15"/>
+              <path d="M108 30c0 7.7-20 14-44 14S20 37.7 20 30s20-14 44-14 44 6.3 44 14z" stroke="#38BDF8" stroke-width="6"/>
+              <path d="M20 30v22c0 7.7 20 14 44 14s44-6.3 44-14V30" stroke="#38BDF8" stroke-width="6"/>
+              <path d="M20 52v24c0 7.7 20 14 44 14s44-6.3 44-14V52" stroke="#38BDF8" stroke-width="6"/>
+              <path d="M20 74v24c0 7.7 20 14 44 14s44-6.3 44-14V74" stroke="#38BDF8" stroke-width="6"/>
+            </svg>
+          </div>
+          <span class="tech-title">SQL</span>
+        </div>
+      </div>
+
+      <!-- Professional Software / Tools -->
+      <div id="software" class="sub-section-title" style="margin-top: 2rem;">
+        <span></span> Professional Software & IDEs
+      </div>
+      <div class="cards-grid">
+        <!-- Visual Studio Code -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128">
+              <path fill="#0066B8" d="M92.7 125.8L121 112c3.9-1.9 6.4-5.9 6.4-10.3V26.3c0-4.4-2.5-8.4-6.4-10.3L92.7 2.2c-3.2-1.6-7-.9-9.5 1.7L39.8 45 18.2 28.6c-2.6-2-6.2-1.9-8.7.2L1.8 35.5c-2.4 2-2.4 5.7 0 7.7L32 64 1.8 84.8c-2.4 2-2.4 5.7 0 7.7l7.7 6.7c2.5 2.1 6.1 2.2 8.7.2L39.8 83l43.4 41.1c2.5 2.6 6.3 3.3 9.5 1.7z"/>
+              <path fill="#007ACC" d="M121 15.9L92.7 2.2c-3.2-1.6-7-.9-9.5 1.7L39.8 45 80.5 64l44.3-33.8c1.6-1.2 2.6-3.1 2.6-5.1 0-4.4-2.5-8.4-6.4-9.2z"/>
+              <path fill="#1F9CF0" d="M80.5 64L39.8 83l43.4 41.1c2.5 2.6 6.3 3.3 9.5 1.7l28.3-13.8c3.9-1.9 6.4-5.9 6.4-10.3V97.8L80.5 64z"/>
+              <path fill="#0065A9" d="M92.7 2.2c-1.3-.7-2.8-.8-4.2-.4L39.8 45l11.4 19 32-27.5L92.7 2.2z"/>
+            </svg>
+          </div>
+          <span class="tech-title">VS Code</span>
+        </div>
+
+        <!-- Visual Studio 2022 -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128">
+              <path fill="#5C2D91" d="M89.7 125.8L121 107c3.9-2.3 6.4-6.5 6.4-11.1V32.1c0-4.6-2.5-8.8-6.4-11.1L89.7 2.2c-3.3-2-7.5-1.5-10.3 1.2L38.2 44.8 17.5 29c-2.7-2.1-6.5-2-9.1.2L1.8 34.6c-2.4 2-2.4 5.7 0 7.7L28 64 1.8 85.7c-2.4 2-2.4 5.7 0 7.7l6.6 5.4c2.6 2.2 6.4 2.3 9.1.2l20.7-15.8 41.2 41.4c2.8 2.7 7 3.2 10.3 1.2z"/>
+              <path fill="#68217A" d="M121 19.9L89.7 2.2c-3.3-2-7.5-1.5-10.3 1.2L38.2 44.8 77.5 64l46.9-35.3c1.9-1.4 3-3.7 3-6.1 0-4.6-2.5-8.8-6.4-2.7z"/>
+              <path fill="#9B4F96" d="M77.5 64L38.2 83.2l41.2 41.4c2.8 2.7 7 3.2 10.3 1.2L121 107c3.9-2.3 6.4-6.5 6.4-11.1V99.3L77.5 64z"/>
+            </svg>
+          </div>
+          <span class="tech-title">VS 2022</span>
+        </div>
+
+        <!-- PyCharm -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128">
+              <rect width="128" height="128" rx="26" fill="#21D789"/>
+              <rect x="7" y="7" width="114" height="114" rx="20" fill="#000000"/>
+              <path fill="#21D789" d="M22 22h42v42H22z"/>
+              <path fill="#FCFC03" d="M64 22h42v42H64z"/>
+              <path fill="#00F5D4" d="M22 64h42v42H22z"/>
+              <path fill="#FFFFFF" d="M30 32h14c6 0 9 3 9 7s-3 7-9 7h-6v10h-8V32zm8 8v6h5c2 0 4-1 4-3s-2-3-4-3h-5zm28 0h12v7H74v12h14v7H66V40zm-36 60h42v5H30v-5z"/>
+            </svg>
+          </div>
+          <span class="tech-title">PyCharm</span>
+        </div>
+
+        <!-- IntelliJ IDEA -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128">
+              <rect width="128" height="128" rx="26" fill="#000000"/>
+              <path fill="#FE315D" d="M24 24h40v40H24z"/>
+              <path fill="#FA8072" d="M64 24h40v40H64z"/>
+              <path fill="#087CFA" d="M64 64h40v40H64z"/>
+              <path fill="#7B16FF" d="M24 64h40v40H24z"/>
+              <rect x="18" y="18" width="92" height="92" rx="14" fill="#000000"/>
+              <path fill="#FFFFFF" d="M34 36h9v38h-9V36zm16 0h9v25c0 6-3 9-9 9h-3v-7h2c2 0 3-1 3-3V36zm-20 48h48v6H30v-6z"/>
+            </svg>
+          </div>
+          <span class="tech-title">IntelliJ IDEA</span>
+        </div>
+
+        <!-- MySQL -->
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 128 128">
+              <path fill="#00758F" d="M64 12C35.3 12 12 35.3 12 64s23.3 52 52 52 52-23.3 52-52S92.7 12 64 12zm25.8 62.4c-3.1 5.4-8.8 8.8-15.1 8.8-9.8 0-17.7-8-17.7-17.7 0-9.8 8-17.7 17.7-17.7 6.1 0 11.5 3.1 14.7 8l-6.3 3.6c-1.8-2.8-5-4.6-8.4-4.6-5.7 0-10.4 4.7-10.4 10.4 0 5.7 4.7 10.4 10.4 10.4 3.7 0 7-2 8.7-5.1l6.4 3.9z"/>
+              <path fill="#F29111" d="M89.8 74.4l6.4-3.9c-2.4-4-6.3-7-11-8.3l-1.9 6.8c3.1.9 5.2 2.9 6.5 5.4z"/>
+            </svg>
+          </div>
+          <span class="tech-title">MySQL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Project Experience -->
+    <section id="projects" class="projects-section reveal">
+      <div class="section-title-wrap">
+        <span class="section-tag">03. Portfolio</span>
+        <h2 class="section-heading">Project Experience</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: Travel System -->
+        <div class="project-card">
+          <div class="project-banner">
+            <div class="banner-art">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+              <span>python travel_cli.py</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-badge-row">
+              <span class="badge-type">Command Interface</span>
+              <span style="font-size: 0.8rem; color: #4ade80;">Completed</span>
+            </div>
+            <h3 class="project-name">Travel Management System</h3>
+            <p class="project-summary">
+              An interactive terminal-driven booking and travel itinerary management software in Python. Handles multi-destination routing, passenger information validation, pricing algorithms, and persistent data storage.
+            </p>
+            <ul class="tech-pill-list">
+              <li class="tech-pill">Python</li>
+              <li class="tech-pill">CLI Design</li>
+              <li class="tech-pill">PyCharm</li>
+              <li class="tech-pill">Algorithms</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Project 2: Sport Ordering System -->
+        <div class="project-card">
+          <div class="project-banner">
+            <div class="banner-art">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span>./sport_ordering_sys.out</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-badge-row">
+              <span class="badge-type">Command Interface</span>
+              <span style="font-size: 0.8rem; color: #4ade80;">Completed</span>
+            </div>
+            <h3 class="project-name">Sport Ordering System</h3>
+            <p class="project-summary">
+              A high-performance C++ command-line application for sports equipment cataloging, stock control, and facility order processing. Implemented modular object-oriented structures, transaction checks, and menu workflows.
+            </p>
+            <ul class="tech-pill-list">
+              <li class="tech-pill">C++</li>
+              <li class="tech-pill">Data Structures</li>
+              <li class="tech-pill">VS 2022</li>
+              <li class="tech-pill">File I/O</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Project 3: Personal Webpage -->
+        <div class="project-card">
+          <div class="project-banner">
+            <div class="banner-art">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span>https://lyheng07.github.io</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-badge-row">
+              <span class="badge-type">Web Development</span>
+              <span style="font-size: 0.8rem; color: #38bdf8;">Live</span>
+            </div>
+            <h3 class="project-name">Personal Webpage & Portfolio</h3>
+            <p class="project-summary">
+              Custom modern portfolio platform deployed via GitHub Pages. Built with clean responsive CSS, glassmorphism aesthetics, scroll effects, and optimized asset loading across all viewport sizes.
+            </p>
+            <ul class="tech-pill-list">
+              <li class="tech-pill">HTML5</li>
+              <li class="tech-pill">CSS3</li>
+              <li class="tech-pill">JavaScript</li>
+              <li class="tech-pill">GitHub Pages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Achievements -->
+    <section id="achievements" class="achieve-section reveal">
+      <div class="section-title-wrap">
+        <span class="section-tag">04. Milestones</span>
+        <h2 class="section-heading">Key Achievements</h2>
+      </div>
+
+      <div class="achieve-list">
+        <div class="achieve-card">
+          <div class="achieve-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="achieve-info">
+            <h4>UTAR Software Engineering Degree</h4>
+            <p>Admitted into the Bachelor of Software Engineering (Honours) program at Universiti Tunku Abdul Rahman, excelling in computing fundamentals and algorithmic thinking.</p>
+          </div>
+        </div>
+
+        <div class="achieve-card">
+          <div class="achieve-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <div class="achieve-info">
+            <h4>Full-Cycle CLI Software Architectures</h4>
+            <p>Engineered comprehensive, standalone command interface software solutions in Python and C++, demonstrating proficiency in data structures and user transaction workflows.</p>
+          </div>
+        </div>
+
+        <div class="achieve-card">
+          <div class="achieve-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div class="achieve-info">
+            <h4>Multi-Language & Tools Proficiency</h4>
+            <p>Developed expertise across 7 languages (Python, C++, Java, JS, HTML, CSS, SQL) and industry-standard IDEs (VS Code, VS 2022, PyCharm, IntelliJ, MySQL).</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <p>&copy; 2026 Lau Yan Heng &bull; Universiti Tunku Abdul Rahman (UTAR)</p>
+      <div class="footer-links">
+        <a href="https://github.com/LYHeng07" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        <a href="mailto:yanhenglau5@gmail.com">yanhenglau5@gmail.com</a>
+        <a href="#about">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Down Effects JavaScript -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const reveals = document.querySelectorAll(".reveal");
+
+      const revealOnScroll = () => {
+        const windowHeight = window.innerHeight;
+        reveals.forEach((el) => {
+          const elementTop = el.getBoundingClientRect().top;
+          const elementVisible = 80;
+          if (elementTop < windowHeight - elementVisible) {
+            el.classList.add("active");
+          }
+        });
+      };
+
+      // Trigger initially and on scroll
+      window.addEventListener("scroll", revealOnScroll, { passive: true });
+      revealOnScroll();
+    });
+  </script>
 </body>
 </html>
